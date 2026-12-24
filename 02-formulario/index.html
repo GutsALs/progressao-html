@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Form</h1>
+    </header>
+
+    <form>
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="campo">
+                <input type="text" name="name" id="name" required maxlength="50">
+                <label for="name">Name: </label>
+            </div>
+
+            <div class="campo">
+                <input type="email" name="email" id="email" required>
+                <label for="email">E-mail: </label>
+            </div>
+
+            <div class="campo">
+                <input type="tel" name="tel" id="tel" required>
+                <label for="tel">Phone: </label>
+            </div>
+
+            <div class="campo">
+                <input type="date" name="date-birth" id="date-birth" required>
+                <label for="date-birth">Date of Birth: </label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferences</legend>
+
+            <fieldset>
+                <legend>Experience Level</legend>
+
+                <div class="campo">
+                    <input type="radio" name="exp-level" id="beginner" value="beginner" required>
+                    <label for="beginner">Beginner</label>
+                </div>
+
+                <div class="campo">
+                    <input type="radio" name="exp-level" id="intermediate" value="intermediate">
+                    <label for="intermediate">Intermediate</label>
+                </div>
+
+                <div class="campo">
+                    <input type="radio" name="exp-level" id="advanced" value="advanced">
+                    <label for="advanced">Advanced</label>
+                </div>
+            </fieldset>
+
+            <br><br>
+
+
+            <fieldset>
+                <legend>Topic of Interest</legend>
+
+                <div class="campo">
+                    <input type="checkbox" name="topic-interest" id="front-end" value="front-end">
+                    <label for="front-end">Front-End</label>
+                </div>
+
+                <div class="campo">
+                    <input type="checkbox" name="topic-interest" id="back-end" value="back-end">
+                    <label for="back-end">Back-End</label>
+                </div>
+
+                <div class="campo">
+                    <input type="checkbox" name="topic-interest" id="data-science" value="data-science">
+                    <label for="data-science">Data-Science</label>
+                </div>
+            </fieldset>
+
+            <br><br>
+
+            <fieldset>
+                <legend>Others</legend>
+
+                <div class="campo">
+                    <select name="turn" id="turn">
+                        <option value="morning">Morning session</option>
+                        <option value="afternoon">Afternoon session</option>
+                    </select>
+                    <label for="turn">Turn: </label>
+                </div>
+
+                <br><br>
+
+                <div class="campo">
+
+                    <textarea name="comment" id="comment" placeholder="Share your opinion" maxlength="100"></textarea>
+                    <label for="comment">comment: </label>
+                </div>
+            </fieldset>
+
+        </fieldset>
+        <button type="submit">Enviar</button>
+        <button type="reset">Apagar</button>
+    </form>
+</body>
+
+</html>
