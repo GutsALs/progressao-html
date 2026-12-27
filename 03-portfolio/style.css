@@ -158,31 +158,23 @@ p {
 }
 
 /* Cartões de projetos (projetos.html) */
-article {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-    transition: border-color 150ms ease-out, transform 150ms ease-out;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
 }
 
-article:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+.cards article {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF;
+    border: 1px solid #D9DEDB;
+    border-radius: 8px;
+    padding: 1rem;
 }
 
-article h3 {
-    margin: 0 0 0.5rem;
-    color: var(--heading);
-    font-size: 1.1rem;
-    font-weight: 600;
-}
-
-article a {
-    display: inline-block;
-    margin-top: 0.25rem;
-    font-size: 0.95rem;
+.cards article a {
+    margin-top: auto;
 }
 
 /* Links de contato (contato.html) */
@@ -223,14 +215,33 @@ footer p {
     margin: 0;
 }
 
-/* Responsividade */
-@media (max-width: 520px) {
+body.escuro {
+    background-color: #1C2327;
+    color: #EDEFEA;
+}
+
+body.escuro h1,
+body.escuro h2,
+body.escuro h3 {
+    color: #EDEFEA;
+}
+
+body.escuro a {
+    color: #9FC2B5;
+}
+
+body.escuro .cards article {
+    background-color: #263036;
+    border-color: #3A474E;
+}
+
+/* responsividade */
+@media (max-width: 480px) {
     header {
         flex-direction: column;
-        align-items: flex-start;
     }
 
-    nav {
-        gap: 1.25rem;
+    h1 {
+        font-size: 1.8rem;
     }
 }
