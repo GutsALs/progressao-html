@@ -18,8 +18,4 @@ Repositório com meus estudos e projetos em HTML puro.
 
 ## Próximos passos
 
-<<<<<<< HEAD
 - Estilizar os projetos com CSS
-=======
-- Estilizar os projetos com CSS
->>>>>>> 5b4f353 (docs: adiciona projeto 4 ao README)
