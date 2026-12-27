@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Paleta de cores e variáveis */
+:root {
+    --bg: #F5F6F4;
+    --surface: #FFFFFF;
+    --text: #3A4952;
+    --text-muted: #64747D;
+    --heading: #1F2D36;
+    --primary: #4F665E;
+    --accent: #A8482F;
+    --border: #DDE2DE;
+}
+
+/* Reset e base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 1rem;
+}
+
+/* Layout principal */
+.content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+main {
+    flex: 1;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+/* Cabeçalho e navegação */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    transition: color 150ms ease-out;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+nav a[aria-current="page"] {
+    color: var(--accent);
+    position: relative;
+}
+
+nav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+/* Tipografia */
+h1 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    color: var(--heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+}
+
+h3 {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+/* Sobre mim */
+#sobre-mim p {
+    font-size: 1.05rem;
+}
+
+/* Habilidades em formato de tags */
+#habilidades ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#habilidades li {
+    background-color: var(--surface);
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+#habilidades li:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* Cartões de projetos (projetos.html) */
+article {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+article:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+article h3 {
+    margin: 0 0 0.5rem;
+    color: var(--heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+article a {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+}
+
+/* Links de contato (contato.html) */
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.contact-links a {
+    display: inline-block;
+    background-color: var(--surface);
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    transition: border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.contact-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* Rodapé */
+footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responsividade */
+@media (max-width: 520px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 1.25rem;
+    }
+}
