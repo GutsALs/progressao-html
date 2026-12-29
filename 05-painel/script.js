@@ -1,40 +1,44 @@
-// Lista de jogos
-let jogos = [
-    {
-        nome: "Grand Summoners",
-        plataforma: "Celular",
-        status: "jogando",
-        nota: 9
-    },
-    {
-        nome: "Red Dead Redemption 2",
-        plataforma: "PC",
-        status: "jogando",
-        nota: 8
-    },
-    {
-        nome: "Metal Gear Rising",
-        plataforma: "PC",
-        status: "zerado",
-        nota: 9
-    }
-]
+// ===== 1. DADOS =====
 
+// Lista de jogos
+let jogos = []
+
+// Pega o jogo Salvos
 const guardado = localStorage.getItem("jogos");
 
+// Caso tenha jogo salvo ele carrega
 if (guardado) {
     jogos = JSON.parse(guardado)
 }
 
+// ===== 2. ELEMENTOS DA TELA =====
+
 // Lista da página HTML
 const lista = document.querySelector("#lista");
 
+// Adicionar função abrir o PopUp
+const adicionar = document.querySelector("#btn-adicionar")
+const popup = document.querySelector("#modal")
+
+// Pegar o formuário
+const formulario = document.querySelector("#form-jogo")
+
+// Pegar as informações
+const campoNome = document.querySelector('#nome')
+const campoPlataforma = document.querySelector('#plataforma')
+const campoStatus = document.querySelector('#status')
+const campoNota = document.querySelector('#nota')
+
+const campoBusca = document.querySelector("#busca")
+// ===== 3. FUNÇÕES =====
+// mostrarJogos, abrirModal, salvarJogo
+
 // Função para renderizar os jogos no Sistema
-function mostrarJogos() {
+function mostrarJogos(listaDeJogos = jogos) {
     // limpar lista - Para não repetir os itens
     lista.innerHTML = "";
     //para cada jogo do array:
-    jogos.forEach((jogo) => {
+    listaDeJogos.forEach((jogo) => {
         // criar um <li>
         const elemento = document.createElement("li");
         // colocar o nome no li
@@ -44,26 +48,11 @@ function mostrarJogos() {
     })
 }
 
-// Adicionar função abrir o PopUp
-const adicionar = document.querySelector("#btn-adicionar")
-const popup = document.querySelector("#modal")
 
-adicionar.addEventListener("click", abrirModal)
-
+// Abrir PopUp
 function abrirModal() {
     popup.showModal()
 }
-
-
-// Pegar o formuário
-const formulario = document.querySelector("#form-jogo")
-// Pegar as informações
-const campoNome = document.querySelector('#nome')
-const campoPlataforma = document.querySelector('#plataforma')
-const campoStatus = document.querySelector('#status')
-const campoNota = document.querySelector('#nota')
-
-formulario.addEventListener("submit", salvarJogo)
 
 // Salvar Jogo
 function salvarJogo() {
@@ -78,6 +67,24 @@ function salvarJogo() {
     localStorage.setItem("jogos", texto)
     mostrarJogos()
 }
+
+// Buscar Jogo
+function buscarJogo() {
+    const texto = campoBusca.value.toLowerCase();
+    const encontrados = jogos.filter((jogo) => jogo.nome.toLowerCase().includes(texto))
+    mostrarJogos(encontrados)
+}
+
+// ===== 4. EVENTOS =====
+// todos os addEventListener
+
+adicionar.addEventListener("click", abrirModal)
+
+formulario.addEventListener("submit", salvarJogo)
+
+
+campoBusca.addEventListener("input", buscarJogo)
+// ===== 5. INÍCIO =====
 
 // Chamar a renderização para mostrar na página HTML
 mostrarJogos()
