@@ -1,5 +1,5 @@
 // Lista de jogos
-const jogos = [
+let jogos = [
     {
         nome: "Grand Summoners",
         plataforma: "Celular",
@@ -19,6 +19,12 @@ const jogos = [
         nota: 9
     }
 ]
+
+const guardado = localStorage.getItem("jogos");
+
+if (guardado) {
+    jogos = JSON.parse(guardado)
+}
 
 // Lista da página HTML
 const lista = document.querySelector("#lista");
@@ -68,7 +74,8 @@ function salvarJogo() {
         nota: campoNota.value
     }
     jogos.push(novoJogo)
-
+    const texto = JSON.stringify(jogos); // copia as fichas na folha
+    localStorage.setItem("jogos", texto)
     mostrarJogos()
 }
 
