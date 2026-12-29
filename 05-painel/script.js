@@ -1,90 +1,132 @@
-// ===== 1. DADOS =====
+// =========================================
+// 1. DADOS
+// =========================================
 
-// Lista de jogos
-let jogos = []
+const CHAVE_STORAGE = "jogos";
+let jogos = [];
 
-// Pega o jogo Salvos
-const guardado = localStorage.getItem("jogos");
+const jogosSalvos = localStorage.getItem(CHAVE_STORAGE);
 
-// Caso tenha jogo salvo ele carrega
-if (guardado) {
-    jogos = JSON.parse(guardado)
-}
-
-// ===== 2. ELEMENTOS DA TELA =====
-
-// Lista da página HTML
-const lista = document.querySelector("#lista");
-
-// Adicionar função abrir o PopUp
-const adicionar = document.querySelector("#btn-adicionar")
-const popup = document.querySelector("#modal")
-
-// Pegar o formuário
-const formulario = document.querySelector("#form-jogo")
-
-// Pegar as informações
-const campoNome = document.querySelector('#nome')
-const campoPlataforma = document.querySelector('#plataforma')
-const campoStatus = document.querySelector('#status')
-const campoNota = document.querySelector('#nota')
-
-const campoBusca = document.querySelector("#busca")
-// ===== 3. FUNÇÕES =====
-// mostrarJogos, abrirModal, salvarJogo
-
-// Função para renderizar os jogos no Sistema
-function mostrarJogos(listaDeJogos = jogos) {
-    // limpar lista - Para não repetir os itens
-    lista.innerHTML = "";
-    //para cada jogo do array:
-    listaDeJogos.forEach((jogo) => {
-        // criar um <li>
-        const elemento = document.createElement("li");
-        // colocar o nome no li
-        elemento.textContent = `Nome: ${jogo.nome} - Plataforma: ${jogo.plataforma} - Status: ${jogo.status} - Nota: ${jogo.nota}`
-        //colocar o li na lista
-        lista.appendChild(elemento)
-    })
+if (jogosSalvos) {
+    jogos = JSON.parse(jogosSalvos);
 }
 
 
-// Abrir PopUp
+// =========================================
+// 2. ELEMENTOS DA TELA
+// =========================================
+
+// Lista onde os jogos aparecem
+const listaNaTela = document.querySelector("#lista");
+
+// Botão e janela (modal) de novo jogo
+const botaoAdicionar = document.querySelector("#btn-adicionar");
+const modal = document.querySelector("#modal");
+
+// Formulário e seus campos
+const formulario = document.querySelector("#form-jogo");
+
+const campoNome = document.querySelector("#nome");
+const campoPlataforma = document.querySelector("#plataforma");
+const campoStatus = document.querySelector("#status");
+const campoNota = document.querySelector("#nota");
+
+// Barra de busca
+const campoBusca = document.querySelector("#busca");
+
+
+// =========================================
+// 3. FUNÇÕES
+// =========================================
+
+// Desenha os jogos na lista da página
+function mostrarJogos(jogosParaMostrar = jogos) {
+    // Limpa antes de desenhar para não repetir itens
+    listaNaTela.innerHTML = "";
+
+    jogosParaMostrar.forEach((jogo) => {
+        const item = document.createElement("li");
+
+        const textoDoItem = [
+            `Nome: ${jogo.nome}`,
+            `Plataforma: ${jogo.plataforma}`,
+            `Status: ${jogo.status}`,
+            `Nota: ${jogo.nota}`
+        ].join(" - ");
+
+        item.textContent = textoDoItem;
+        listaNaTela.appendChild(item);
+    });
+}
+
+
+// Abre a janela para cadastrar um novo jogo
 function abrirModal() {
-    popup.showModal()
+    modal.showModal();
 }
 
-// Salvar Jogo
-function salvarJogo() {
+
+// Salva a lista atual no localStorage do navegador
+function salvarNoNavegador() {
+    const jogosEmTexto = JSON.stringify(jogos);
+    localStorage.setItem(CHAVE_STORAGE, jogosEmTexto);
+}
+
+
+// Cria um novo jogo com os dados do formulário
+function salvarJogo(evento) {
+    const nomeLimpo = campoNome.value.trim();
+
+    // Evita salvar se o nome tiver só espaços em branco
+    if (nomeLimpo === "") {
+        evento.preventDefault();
+        campoNome.focus();
+        return;
+    }
+
     const novoJogo = {
-        nome: campoNome.value,
+        nome: nomeLimpo,
         plataforma: campoPlataforma.value,
         status: campoStatus.value,
         nota: campoNota.value
-    }
-    jogos.push(novoJogo)
-    const texto = JSON.stringify(jogos); // copia as fichas na folha
-    localStorage.setItem("jogos", texto)
-    mostrarJogos()
+    };
+
+    jogos.push(novoJogo);
+    salvarNoNavegador();
+
+    // Limpa os campos para o próximo cadastro
+    formulario.reset();
+
+    // Limpa a busca para o jogo recém-salvo aparecer na tela
+    campoBusca.value = "";
+    mostrarJogos();
 }
 
-// Buscar Jogo
+
+// Filtra os jogos pelo nome digitado na busca
 function buscarJogo() {
-    const texto = campoBusca.value.toLowerCase();
-    const encontrados = jogos.filter((jogo) => jogo.nome.toLowerCase().includes(texto))
-    mostrarJogos(encontrados)
+    const buscaDigitada = campoBusca.value.trim().toLowerCase();
+
+    const encontrados = jogos.filter((jogo) => {
+        const nomeDoJogo = jogo.nome.toLowerCase();
+        return nomeDoJogo.includes(buscaDigitada);
+    });
+
+    mostrarJogos(encontrados);
 }
 
-// ===== 4. EVENTOS =====
-// todos os addEventListener
 
-adicionar.addEventListener("click", abrirModal)
+// =========================================
+// 4. EVENTOS
+// =========================================
 
-formulario.addEventListener("submit", salvarJogo)
+botaoAdicionar.addEventListener("click", abrirModal);
+formulario.addEventListener("submit", salvarJogo);
+campoBusca.addEventListener("input", buscarJogo);
 
 
-campoBusca.addEventListener("input", buscarJogo)
-// ===== 5. INÍCIO =====
+// =========================================
+// 5. INÍCIO
+// =========================================
 
-// Chamar a renderização para mostrar na página HTML
-mostrarJogos()
+mostrarJogos();
